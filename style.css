@@ -1,0 +1,286 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', sans-serif;
+    overflow: hidden;
+    background: #080d25;
+}
+
+.sky {
+    width: 100%;
+    min-height: 100vh;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: linear-gradient(
+        180deg,
+        #080d25 0%,
+        #171c49 50%,
+        #443568 100%
+    );
+}
+
+/* Stars */
+
+.stars {
+    position: absolute;
+    inset: 0;
+}
+
+.star {
+    position: absolute;
+    width: 3px;
+    height: 3px;
+    background: white;
+    border-radius: 50%;
+    animation: twinkle 2s infinite alternate;
+}
+
+@keyframes twinkle {
+    from {
+        opacity: 0.2;
+        transform: scale(0.7);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1.5);
+    }
+}
+
+/* Moon */
+
+.moon {
+    position: absolute;
+    top: 12%;
+    right: 15%;
+
+    width: 115px;
+    height: 115px;
+
+    background: #fff4cb;
+    border-radius: 50%;
+
+    box-shadow:
+        0 0 30px #fff4cb,
+        0 0 70px #fff4cb88,
+        0 0 120px #fff4cb55;
+
+    animation: moonRise 3s ease-out;
+}
+
+@keyframes moonRise {
+    from {
+        transform: translateY(100px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+/* Clouds */
+
+.cloud {
+    position: absolute;
+    width: 250px;
+    height: 70px;
+    background: #ffffff0b;
+    border-radius: 50%;
+    filter: blur(15px);
+}
+
+.cloud1 {
+    bottom: 15%;
+    left: -50px;
+}
+
+.cloud2 {
+    bottom: 25%;
+    right: -50px;
+}
+
+/* Main content */
+
+.main-content {
+    position: relative;
+    z-index: 5;
+    text-align: center;
+    width: 90%;
+    max-width: 650px;
+    padding: 30px 15px;
+}
+
+.small-text {
+    color: #e9d6ff;
+    font-size: 12px;
+    letter-spacing: 5px;
+    margin-bottom: 20px;
+}
+
+h1 {
+    font-size: clamp(30px, 5vw, 52px);
+    color: #ffffff;
+    font-weight: 300;
+    text-shadow: 0 0 25px #c8a6ff;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #d9d1f2;
+    font-size: 16px;
+    margin-bottom: 35px;
+}
+
+button {
+    border: 1px solid #ffffff66;
+    background: linear-gradient(135deg, #b68bdf, #7860b9);
+    color: white;
+    padding: 16px 30px;
+    border-radius: 40px;
+    font-size: 14px;
+    cursor: pointer;
+    letter-spacing: 1px;
+
+    box-shadow: 0 8px 30px #a47ad966;
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-4px) scale(1.04);
+    box-shadow: 0 10px 40px #d7b8ff99;
+}
+
+/* Message */
+
+.message-box {
+    display: none;
+    margin: 30px auto 0;
+    padding: 30px;
+    max-width: 500px;
+
+    background: #ffffff12;
+    border: 1px solid #ffffff35;
+    border-radius: 25px;
+
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 10px 50px #00000030;
+
+    animation: appear 1s ease;
+}
+
+.message-box.show {
+    display: block;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.heart {
+    font-size: 40px;
+    color: #ffb9d5;
+    margin-bottom: 10px;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    50% {
+        transform: scale(1.2);
+    }
+}
+
+.message-box h2 {
+    color: #fff;
+    font-size: 25px;
+    margin-bottom: 20px;
+}
+
+.message-box p {
+    color: #eee8ff;
+    line-height: 1.9;
+    font-size: 14px;
+}
+
+.message-box h3 {
+    color: #ffe3a9;
+    margin-top: 20px;
+}
+
+.signature {
+    display: block;
+    color: #d9c2ff;
+    font-size: 12px;
+    margin-top: 15px;
+}
+
+/* Bottom */
+
+.bottom-text {
+    position: absolute;
+    bottom: 20px;
+    color: #ffffff77;
+    font-size: 11px;
+    letter-spacing: 2px;
+    text-align: center;
+    width: 100%;
+}
+
+/* Fireflies */
+
+.firefly {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: #ffe9a1;
+    box-shadow: 0 0 12px 4px #ffe9a188;
+    animation: fly 7s infinite ease-in-out alternate;
+}
+
+@keyframes fly {
+    from {
+        transform: translate(0, 0);
+    }
+    to {
+        transform: translate(70px, -100px);
+    }
+}
+
+@media (max-width: 600px) {
+
+    .moon {
+        width: 75px;
+        height: 75px;
+        top: 8%;
+        right: 10%;
+    }
+
+    .message-box {
+        padding: 22px 18px;
+    }
+
+    .message-box p {
+        font-size: 13px;
+    }
+
+    .small-text {
+        letter-spacing: 3px;
+    }
+}
